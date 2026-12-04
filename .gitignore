@@ -1,0 +1,43 @@
+# Complète mobile/vitorga/.gitignore (modèle Expo) pour tout le dépôt.
+
+# Dépendances et caches
+node_modules/
+.npm/
+.eslintcache
+
+# Variables d'environnement : seul le modèle est versionné
+.env
+.env.*
+!.env.example
+
+# Secrets et identifiants de signature
+*.keystore
+*.jks
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+credentials.json
+
+# Binaires produits par les builds locaux
+*.apk
+*.aab
+*.ipa
+*.hprof
+
+# Tests
+coverage/
+
+# Journaux
+*.log
+logs/
+
+# Réglages personnels d'outils (les réglages partagés restent versionnés)
+**/.claude/settings.local.json
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
