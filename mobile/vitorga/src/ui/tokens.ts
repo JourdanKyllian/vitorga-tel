@@ -32,6 +32,8 @@ export const typography = {
   bodyEmphasis: { fontFamily, fontSize: 16, lineHeight: 22, fontWeight: '600' },
   body: { fontFamily, fontSize: 16, lineHeight: 22, fontWeight: '400' },
   caption: { fontFamily, fontSize: 14, lineHeight: 18, fontWeight: '600' },
+  tabLabel: { fontFamily, fontSize: 14, lineHeight: 18, fontWeight: '500' },
+  tabLabelActive: { fontFamily, fontSize: 14, lineHeight: 18, fontWeight: '700' },
 } as const satisfies Record<string, TextStyle>;
 
 export type TypographyVariant = keyof typeof typography;
@@ -51,6 +53,7 @@ export const radius = {
   sm: 14,
   md: 16,
   lg: 20,
+  tabBar: 26,
   pill: 999,
 } as const;
 
@@ -58,6 +61,14 @@ export const sizes = {
   touchTarget: 48,
   button: 56,
   input: 54,
+  tabBar: 72,
+  tabIndicatorWidth: 52,
+  tabIndicatorHeight: 30,
+  icon: 22,
+} as const;
+
+export const shadows = {
+  floating: '0 8px 28px rgba(0, 0, 0, 0.14)',
 } as const;
 
 export const pressedOpacity = 0.7;
