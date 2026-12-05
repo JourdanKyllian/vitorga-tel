@@ -1,4 +1,11 @@
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import type { Ref } from 'react';
+import {
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputInstance,
+  type TextInputProps,
+} from 'react-native';
 
 import { AppText } from '@/ui/app-text';
 import { colors, radius, sizes, spacing, typography } from '@/ui/tokens';
@@ -6,13 +13,15 @@ import { colors, radius, sizes, spacing, typography } from '@/ui/tokens';
 type TextFieldProps = Omit<TextInputProps, 'style'> & {
   label: string;
   error?: string;
+  ref?: Ref<TextInputInstance>;
 };
 
-export function TextField({ label, error, ...inputProps }: TextFieldProps) {
+export function TextField({ label, error, ref, ...inputProps }: TextFieldProps) {
   return (
     <View style={styles.container}>
       <AppText variant="bodyEmphasis">{label}</AppText>
       <TextInput
+        ref={ref}
         accessibilityLabel={label}
         placeholderTextColor={colors.textMuted}
         {...inputProps}
