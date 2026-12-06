@@ -24,6 +24,7 @@ export const typography = {
   display: { fontFamily, fontSize: 38, lineHeight: 42, fontWeight: '800', letterSpacing: -0.76 },
   title: { fontFamily, fontSize: 32, lineHeight: 38, fontWeight: '800', letterSpacing: -0.64 },
   titleSmall: { fontFamily, fontSize: 28, lineHeight: 34, fontWeight: '800', letterSpacing: -0.56 },
+  stat: { fontFamily, fontSize: 26, lineHeight: 30, fontWeight: '800' },
   section: { fontFamily, fontSize: 20, lineHeight: 26, fontWeight: '700' },
   headline: { fontFamily, fontSize: 18, lineHeight: 24, fontWeight: '700' },
   button: { fontFamily, fontSize: 17, lineHeight: 22, fontWeight: '700' },
@@ -65,6 +66,9 @@ export const sizes = {
   tabIndicatorWidth: 52,
   tabIndicatorHeight: 30,
   icon: 22,
+  iconSmall: 16,
+  statusIndicator: 26,
+  progressBar: 8,
 } as const;
 
 export const shadows = {

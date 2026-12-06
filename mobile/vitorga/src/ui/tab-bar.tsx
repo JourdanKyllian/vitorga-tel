@@ -25,6 +25,13 @@ export function TabBar({ style, ...props }: ViewProps) {
   );
 }
 
+// Hauteur à laisser libre en bas d'un écran défilant pour que son contenu ne finisse pas
+// sous la barre flottante.
+export function useTabBarInset() {
+  const insets = useSafeAreaInsets();
+  return sizes.tabBar + spacing.md * 2 + insets.bottom;
+}
+
 // Le `ref` de TabTriggerSlotProps est typé sur le composant View, incompatible avec celui
 // de Pressable en React Native 0.88 ; il reste transmis à l'exécution par la décomposition.
 type TabBarButtonProps = Omit<TabTriggerSlotProps, 'ref'> & {
