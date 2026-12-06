@@ -19,6 +19,8 @@ export const fr = {
     profile: 'Profil',
   },
   common: {
+    today: 'Aujourd’hui',
+    yesterday: 'Hier',
     parcel: (number: number) => `Parcelle ${number}`,
     entryKinds: {
       intervention: 'Intervention',
@@ -62,6 +64,22 @@ export const fr = {
   },
   parcels: {
     title: 'Parcelles',
+    search: 'Rechercher une parcelle',
+    searchPlaceholder: 'Nom, numéro ou cépage',
+    empty: 'Aucune parcelle pour l’instant. Elles apparaîtront après la première synchronisation.',
+    noMatch: (query: string) => `Aucune parcelle ne correspond à « ${query} ».`,
+    lastIntervention: (title: string, day: string) => `${title} · ${day}`,
+    lastInterventionA11y: (title: string, day: string) => `dernière intervention : ${title}, ${day}`,
+    noIntervention: 'Aucune intervention',
+    openHint: 'Ouvre la fiche de la parcelle',
+  },
+  parcel: {
+    back: 'Retour',
+    grapeVariety: 'Cépage',
+    area: 'Surface',
+    history: 'Historique',
+    historyEmpty: 'Aucune intervention sur cette parcelle.',
+    notFound: 'Cette parcelle est introuvable.',
   },
   journal: {
     title: 'Journal',

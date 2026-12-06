@@ -7,17 +7,33 @@ import { colors, pressedOpacity, sizes, spacing } from '@/ui/tokens';
 type ListRowProps = {
   title: string;
   subtitle?: string;
+  caption?: string;
   value?: string;
+  leading?: ReactNode;
   trailing?: ReactNode;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
   onPress?: () => void;
 };
 
-export function ListRow({ title, subtitle, value, trailing, onPress }: ListRowProps) {
+export function ListRow({
+  title,
+  subtitle,
+  caption,
+  value,
+  leading,
+  trailing,
+  accessibilityLabel,
+  accessibilityHint,
+  onPress,
+}: ListRowProps) {
   const content = (
     <>
+      {leading}
       <View style={styles.texts}>
         <AppText variant="bodyStrong">{title}</AppText>
         {subtitle ? <AppText color="textMuted">{subtitle}</AppText> : null}
+        {caption ? <AppText color="textMuted">{caption}</AppText> : null}
       </View>
       {value ? <AppText color="textMuted">{value}</AppText> : null}
       {trailing}
@@ -26,12 +42,18 @@ export function ListRow({ title, subtitle, value, trailing, onPress }: ListRowPr
   );
 
   if (!onPress) {
-    return <View style={styles.row}>{content}</View>;
+    return (
+      <View style={styles.row} accessible={!!accessibilityLabel} accessibilityLabel={accessibilityLabel}>
+        {content}
+      </View>
+    );
   }
 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >

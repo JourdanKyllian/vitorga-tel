@@ -3,10 +3,12 @@ import { SymbolView } from 'expo-symbols';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { dayOffset, formatDayMonth, formatTime } from '@/i18n/dates';
 import { fr } from '@/i18n/fr';
 import { AppText } from '@/ui/app-text';
 import { Badge } from '@/ui/badge';
 import { Button } from '@/ui/button';
+import { EmptyCard } from '@/ui/empty-card';
 import { ListGroup } from '@/ui/list-group';
 import { useTabBarInset } from '@/ui/tab-bar';
 import { colors, radius, sizes, spacing } from '@/ui/tokens';
@@ -52,22 +54,15 @@ const badgeTone = {
   problem: 'alert',
 } as const satisfies Record<EntryKind, 'primary' | 'neutral' | 'alert'>;
 
-const dateFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
-
-function formatTime(date: Date) {
-  return `${date.getHours()}h${String(date.getMinutes()).padStart(2, '0')}`;
-}
-
 function formatEntryDate(date: Date, now: Date) {
-  const yesterday = new Date(now);
-  yesterday.setDate(now.getDate() - 1);
-  if (date.toDateString() === now.toDateString()) {
+  const offset = dayOffset(date, now);
+  if (offset === 0) {
     return formatTime(date);
   }
-  if (date.toDateString() === yesterday.toDateString()) {
+  if (offset === 1) {
     return t.yesterday(formatTime(date));
   }
-  return dateFormat.format(date);
+  return formatDayMonth(date);
 }
 
 export function HomeScreen({ data }: { data: HomeData }) {
@@ -203,14 +198,6 @@ function EntryRow({ entry }: { entry: HomeEntry }) {
         <AppText color="textMuted">{details}</AppText>
       </View>
       <Badge label={kind} tone={badgeTone[entry.kind]} />
-    </View>
-  );
-}
-
-function EmptyCard({ message }: { message: string }) {
-  return (
-    <View style={styles.card}>
-      <AppText color="textMuted">{message}</AppText>
     </View>
   );
 }
